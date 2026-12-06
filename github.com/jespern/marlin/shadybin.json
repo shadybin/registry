@@ -10,10 +10,10 @@
       },
       "fetch": [
         "curl -fsSL --retry 3 -o \"$RUNNER_TEMP/marlin-zig-x86_64-linux-0.17.1.tar.xz\" https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz && echo \"3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a  $RUNNER_TEMP/marlin-zig-x86_64-linux-0.17.1.tar.xz\" | shasum -a 256 -c - && tar -xJf \"$RUNNER_TEMP/marlin-zig-x86_64-linux-0.17.1.tar.xz\" -C \"$RUNNER_TEMP\"",
-        "PATH=\"$RUNNER_TEMP/zig-x86_64-linux-0.17.1:$PATH\" zig build --fetch=all"
+        "env -u ZIG_GLOBAL_CACHE_DIR -u ZIG_LOCAL_CACHE_DIR PATH=\"$RUNNER_TEMP/zig-x86_64-linux-0.17.1:$PATH\" zig build --fetch=all"
       ],
       "run": [
-        "PATH=\"$RUNNER_TEMP/zig-x86_64-linux-0.17.1:$PATH\" zig build -Dtarget=x86_64-linux-musl -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
+        "env -u ZIG_GLOBAL_CACHE_DIR -u ZIG_LOCAL_CACHE_DIR PATH=\"$RUNNER_TEMP/zig-x86_64-linux-0.17.1:$PATH\" zig build -Dtarget=x86_64-linux-musl -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
         "mkdir -p dist && cp zig-out/bin/marlin dist/marlin-x86_64-linux",
         "mkdir -p dist/package && cp zig-out/bin/marlin LICENSE NOTICE THIRD_PARTY_NOTICES dist/package/ && chmod 755 dist/package/marlin && tar -czf dist/marlin-x86_64-linux.tar.gz -C dist/package marlin LICENSE NOTICE THIRD_PARTY_NOTICES && rm -r dist/package"
       ],
@@ -29,10 +29,10 @@
       },
       "fetch": [
         "curl -fsSL --retry 3 -o \"$RUNNER_TEMP/marlin-zig-aarch64-linux-0.17.1.tar.xz\" https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz && echo \"a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795  $RUNNER_TEMP/marlin-zig-aarch64-linux-0.17.1.tar.xz\" | shasum -a 256 -c - && tar -xJf \"$RUNNER_TEMP/marlin-zig-aarch64-linux-0.17.1.tar.xz\" -C \"$RUNNER_TEMP\"",
-        "PATH=\"$RUNNER_TEMP/zig-aarch64-linux-0.17.1:$PATH\" zig build --fetch=all"
+        "env -u ZIG_GLOBAL_CACHE_DIR -u ZIG_LOCAL_CACHE_DIR PATH=\"$RUNNER_TEMP/zig-aarch64-linux-0.17.1:$PATH\" zig build --fetch=all"
       ],
       "run": [
-        "PATH=\"$RUNNER_TEMP/zig-aarch64-linux-0.17.1:$PATH\" zig build -Dtarget=aarch64-linux-musl -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
+        "env -u ZIG_GLOBAL_CACHE_DIR -u ZIG_LOCAL_CACHE_DIR PATH=\"$RUNNER_TEMP/zig-aarch64-linux-0.17.1:$PATH\" zig build -Dtarget=aarch64-linux-musl -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
         "mkdir -p dist && cp zig-out/bin/marlin dist/marlin-aarch64-linux",
         "mkdir -p dist/package && cp zig-out/bin/marlin LICENSE NOTICE THIRD_PARTY_NOTICES dist/package/ && chmod 755 dist/package/marlin && tar -czf dist/marlin-aarch64-linux.tar.gz -C dist/package marlin LICENSE NOTICE THIRD_PARTY_NOTICES && rm -r dist/package"
       ],
@@ -48,10 +48,10 @@
       },
       "fetch": [
         "curl -fsSL --retry 3 -o \"$RUNNER_TEMP/marlin-zig-x86_64-macos-0.17.1.tar.xz\" https://ziglang.org/download/0.17.1/zig-x86_64-macos-0.17.1.tar.xz && echo \"9af07b20319fbd0c92ee46ad23e81d6a782b1aaea2cfb8dcbff35f1d2c7ddbb7  $RUNNER_TEMP/marlin-zig-x86_64-macos-0.17.1.tar.xz\" | shasum -a 256 -c - && tar -xJf \"$RUNNER_TEMP/marlin-zig-x86_64-macos-0.17.1.tar.xz\" -C \"$RUNNER_TEMP\"",
-        "PATH=\"$RUNNER_TEMP/zig-x86_64-macos-0.17.1:$PATH\" zig build --fetch=all"
+        "env -u ZIG_GLOBAL_CACHE_DIR -u ZIG_LOCAL_CACHE_DIR PATH=\"$RUNNER_TEMP/zig-x86_64-macos-0.17.1:$PATH\" zig build --fetch=all"
       ],
       "run": [
-        "PATH=\"$RUNNER_TEMP/zig-x86_64-macos-0.17.1:$PATH\" zig build -Dmacos-sdk=\"$(xcrun --sdk macosx --show-sdk-path)\" -Dtarget=x86_64-macos.13.0 -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
+        "env -u ZIG_GLOBAL_CACHE_DIR -u ZIG_LOCAL_CACHE_DIR PATH=\"$RUNNER_TEMP/zig-x86_64-macos-0.17.1:$PATH\" zig build -Dmacos-sdk=\"$(xcrun --sdk macosx --show-sdk-path)\" -Dtarget=x86_64-macos.13.0 -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
         "mkdir -p dist && cp zig-out/bin/marlin dist/marlin-x86_64-darwin",
         "mkdir -p dist/package && cp zig-out/bin/marlin LICENSE NOTICE THIRD_PARTY_NOTICES dist/package/ && chmod 755 dist/package/marlin && tar -czf dist/marlin-x86_64-darwin.tar.gz -C dist/package marlin LICENSE NOTICE THIRD_PARTY_NOTICES && rm -r dist/package"
       ],
@@ -67,10 +67,10 @@
       },
       "fetch": [
         "curl -fsSL --retry 3 -o \"$RUNNER_TEMP/marlin-zig-aarch64-macos-0.17.1.tar.xz\" https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz && echo \"75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d  $RUNNER_TEMP/marlin-zig-aarch64-macos-0.17.1.tar.xz\" | shasum -a 256 -c - && tar -xJf \"$RUNNER_TEMP/marlin-zig-aarch64-macos-0.17.1.tar.xz\" -C \"$RUNNER_TEMP\"",
-        "PATH=\"$RUNNER_TEMP/zig-aarch64-macos-0.17.1:$PATH\" zig build --fetch=all"
+        "env -u ZIG_GLOBAL_CACHE_DIR -u ZIG_LOCAL_CACHE_DIR PATH=\"$RUNNER_TEMP/zig-aarch64-macos-0.17.1:$PATH\" zig build --fetch=all"
       ],
       "run": [
-        "PATH=\"$RUNNER_TEMP/zig-aarch64-macos-0.17.1:$PATH\" zig build -Dmacos-sdk=\"$(xcrun --sdk macosx --show-sdk-path)\" -Dtarget=aarch64-macos.13.0 -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
+        "env -u ZIG_GLOBAL_CACHE_DIR -u ZIG_LOCAL_CACHE_DIR PATH=\"$RUNNER_TEMP/zig-aarch64-macos-0.17.1:$PATH\" zig build -Dmacos-sdk=\"$(xcrun --sdk macosx --show-sdk-path)\" -Dtarget=aarch64-macos.13.0 -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
         "mkdir -p dist && cp zig-out/bin/marlin dist/marlin-aarch64-darwin",
         "mkdir -p dist/package && cp zig-out/bin/marlin LICENSE NOTICE THIRD_PARTY_NOTICES dist/package/ && chmod 755 dist/package/marlin && tar -czf dist/marlin-aarch64-darwin.tar.gz -C dist/package marlin LICENSE NOTICE THIRD_PARTY_NOTICES && rm -r dist/package"
       ],
