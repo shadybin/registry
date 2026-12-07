@@ -10,6 +10,7 @@
       },
       "fetch": [
         "curl -fsSL --retry 3 -o \"$RUNNER_TEMP/marlin-zig-x86_64-linux-0.17.1.tar.xz\" https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz && echo \"3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a  $RUNNER_TEMP/marlin-zig-x86_64-linux-0.17.1.tar.xz\" | shasum -a 256 -c - && tar -xJf \"$RUNNER_TEMP/marlin-zig-x86_64-linux-0.17.1.tar.xz\" -C \"$RUNNER_TEMP\"",
+        "rm -rf zig-pkg /dev/shm/marlin-zig-pkg && mkdir -p /dev/shm/marlin-zig-pkg && ln -s /dev/shm/marlin-zig-pkg zig-pkg",
         "PATH=\"$RUNNER_TEMP/zig-x86_64-linux-0.17.1:$PATH\" zig build --fetch=all"
       ],
       "run": [
@@ -29,6 +30,7 @@
       },
       "fetch": [
         "curl -fsSL --retry 3 -o \"$RUNNER_TEMP/marlin-zig-aarch64-linux-0.17.1.tar.xz\" https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz && echo \"a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795  $RUNNER_TEMP/marlin-zig-aarch64-linux-0.17.1.tar.xz\" | shasum -a 256 -c - && tar -xJf \"$RUNNER_TEMP/marlin-zig-aarch64-linux-0.17.1.tar.xz\" -C \"$RUNNER_TEMP\"",
+        "rm -rf zig-pkg /dev/shm/marlin-zig-pkg && mkdir -p /dev/shm/marlin-zig-pkg && ln -s /dev/shm/marlin-zig-pkg zig-pkg",
         "PATH=\"$RUNNER_TEMP/zig-aarch64-linux-0.17.1:$PATH\" zig build --fetch=all"
       ],
       "run": [
