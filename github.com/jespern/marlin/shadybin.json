@@ -87,7 +87,12 @@
     "exclude": [
       "**/*_test.zig",
       "src/testing/**",
+      "src/client/webui/test/**",
       "docs/**",
+      "site/**",
+      "scripts/**",
+      "assets/**",
+      ".github/**",
       "*.md"
     ]
   },
