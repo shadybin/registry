@@ -1,0 +1,929 @@
+{
+  "model": "claude-opus-5-5",
+  "prompt": "3",
+  "previous": "v0.2.2",
+  "modules": [
+    {
+      "path": "github.com/jespern/marlin",
+      "version": "",
+      "owned": true,
+      "scope": "project"
+    },
+    {
+      "path": "github.com/ghostty-org/ghostty",
+      "version": "ghostty-1.4.1-dev-5UdBC-WprAUsUTiPXcTTEdLGjrfSlhr65tJgrgASVnsL",
+      "owned": false,
+      "scope": "diff",
+      "provenance": "from its repository (an archive GitHub makes from it)"
+    },
+    {
+      "path": "deps.files.ghostty.org/aro-d0c8c4d9c55daa7ef6e40cf0f630a5b5e900989b.tar.gz",
+      "version": "aro-0.0.0-JSD1QtuBNwCASyBtNF3pqTl_W3oAJQGEVyFAtrBSE_Pa",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/DearBindings_v0.17_ImGui_v1.92.5-docking.tar.gz",
+      "version": "N-V-__8AANT61wB--nJ95Gj_ctmzAtcjloZ__hRqNw5lC1Kr",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/freetype-1220b81f6ecfb3fd222f76cf9106fecfa6554ab07ec7fdc4124b9bb063ae2adf969d.tar.gz",
+      "version": "N-V-__8AAKLKpwC4H27Ps_0iL3bPkQb-z6ZVSrB-x_3EEkub",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/libpng-1220aa013f0c83da3fb64ea6d327f9173fa008d10e28bc9349eac3463457723b1c66.tar.gz",
+      "version": "N-V-__8AAJrvXQCqAT8Mg9o_tk6m0yf5Fz-gCNEOKLyTSerD",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/zlib-1220fed0c74e1019b3ee29edae2051788b080cd96e90d56836eea857b0b966742efb.tar.gz",
+      "version": "N-V-__8AAB0eQwD-0MdOEBmz7intriBReIsIDNlukNVoNu6o",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/translate_c-02ff0c523fb92a38939b04d0145c4a9602a74d56.tar.gz",
+      "version": "translate_c-2.0.0-Q_BUWltOBwBYABF84EUL208pIFeUIwbBs29FmVBaafN5",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/N-V-__8AAEbOfQBnvcFcCX2W5z7tDaN8vaNZGamEQtNOe0UI.tar.gz",
+      "version": "N-V-__8AAEbOfQBnvcFcCX2W5z7tDaN8vaNZGamEQtNOe0UI",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/N-V-__8AAOgqbADacob-q2_DMQlmgaG4xKHRuW-6PJ4oJzMZ.tar.xz",
+      "version": "N-V-__8AAOgqbADacob-q2_DMQlmgaG4xKHRuW-6PJ4oJzMZ",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/libxml2-2.11.5.tar.gz",
+      "version": "N-V-__8AAG3RoQEyRC2Vw7Qoro5SYBf62IHn3HjqtNVY6aWK",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/glslang-12201278a1a05c0ce0b6eb6026c65cd3e9247aa041b1c260324bf29cee559dd23ba1.tar.gz",
+      "version": "N-V-__8AABzkUgISeKGgXAzgtutgJsZc0-kkeqBBscJgMkvy",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/gobject-2026-10-02-38-1.tar.zst",
+      "version": "gobject-0.3.2-Skun7LuIogBbEh-6WrLeEzMaRCnOMB3eOf__RaPYSMCZ",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/gtk4-layer-shell-1.1.0.tar.gz",
+      "version": "N-V-__8AALiNBAA-_0gprYr92CjrMj1I5bqNu0TSJOnjFNSr",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/wayland-protocols-258d8f88f2c8c25a830c6316f87d23ce1a0f12d9.tar.gz",
+      "version": "N-V-__8AAKw-DAAaV8bOAAGqA0-oD7o-HNIlPFYKRXSPT03S",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/harfbuzz-11.0.0.tar.xz",
+      "version": "N-V-__8AAG02ugUcWec-Ndp-i7JTsJ0dgF8nnJRUInkGLG7G",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/highway-66486a10623fa0d72fe91260f96c892e41aceb06.tar.gz",
+      "version": "N-V-__8AAGmZhABbsPJLfbqrh6JTHsXhY6qCaLAQyx25e0XE",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/ghostty-themes-release-20261204-190047-9ad0646.tgz",
+      "version": "N-V-__8AAFUCCQBGdtWZXuZGHrEG2msdvZpadw2u4ZHhcADE",
+      "owned": false,
+      "scope": "none",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/JetBrainsMono-2.304.tar.gz",
+      "version": "N-V-__8AAIC5lwAVPJJzxnCAahSvZTIlG-HhtOvnM1uh-66x",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/gettext-0.24.tar.gz",
+      "version": "N-V-__8AADcZkgn4cMhTUpIz6mShCKyqqB-NBtf_S2bHaTC-",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/libxev-819ffa180ca20e31c7eded74e2e1aceb1eab557f.tar.gz",
+      "version": "libxev-0.0.0-86vtc8QQFACz0sVc7U-VDiDIgH-XfBuEY5JpABLjHNpn",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/NerdFontsSymbolsOnly-3.4.0.tar.gz",
+      "version": "N-V-__8AAMVLTABmYkLqhZPLXnMl-KyN38R8UVYqGrxqO26s",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/oniguruma-1220c15e72eadd0d9085a8af134904d9a0f5dfcbed5f606ad60edc60ebeccd9706bb.tar.gz",
+      "version": "N-V-__8AAHjwMQDBXnLq3Q2QhaivE0kE2aD138vtX2Bq1g7c",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/plasma_wayland_protocols-12207e0851c12acdeee0991e893e0132fc87bb763969a585dc16ecca33e88334c566.tar.gz",
+      "version": "N-V-__8AAKYZBAB-CFHBKs3u4JkeiT4BMvyHu3Y5aaWF3Bbs",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/breakpad-b99f444ba5f6b98cac261cbb391d8766b34a5918.tar.gz",
+      "version": "N-V-__8AALw2uwF_03u4JRkZwRLc3Y9hakkYV7NKRR9-RIZJ",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/sentry-1220446be831adcca918167647c06c7b825849fa3fba5f22da394667974537a9c77e.tar.gz",
+      "version": "N-V-__8AAPlZGwBEa-gxrcypGBZ2R8Bse4JYSfo_ul8i2jlG",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/spirv_cross-1220fb3b5586e8be67bc3feb34cbe749cf42a60d628d2953632c2f8141302748c8da.tar.gz",
+      "version": "N-V-__8AANb6pwD7O1WG6L5nvD_rNMvnSc9Cpg1ijSlTYywv",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/uucode-1fb73433bba5d93366c57f23ff2e9d7939746500.tar.gz",
+      "version": "uucode-0.2.0-ZZjBPm6FVgBcY-79AHV8ckQj86z0JwOyVyj89VeZrEiv",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/vaxis-0620b34e091deaa6f64608922be3814147128dfb.tar.gz",
+      "version": "vaxis-0.6.0-BWNV_LoTDQCQSGhvBbu_-fOf3I2P3TIiGaUzCDniO12E",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "github.com/zigimg/zigimg",
+      "version": "zigimg-0.1.0-8_eo2sBLGACBebrhQZUwRliZNSUyDn6szp99eip_6-Rw",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "from its repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/wayland-9cb3d7aa9dc995ffafdbdef7ab86a949d0fb0e7d.tar.gz",
+      "version": "N-V-__8AAKrHGAAs2shYq8UkE6bGcR1QJtLTyOE_lcosMn6t",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/N-V-__8AAFdWDwA0ktbNUi9pFBHCRN4weXIgIfCrVjfGxqgA.tar.gz",
+      "version": "N-V-__8AAFdWDwA0ktbNUi9pFBHCRN4weXIgIfCrVjfGxqgA",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/pixels-12207ff340169c7d40c570b4b6a97db614fe47e0d83b5801a932dcd44917424c8806.tar.gz",
+      "version": "N-V-__8AADYiAAB_80AWnH1AxXC0tql9thT-R-DYO1gBqTLc",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/wuffs-7411f488fe2e2c205c3d3b3d28638b7356522930.tar.gz",
+      "version": "N-V-__8AAP5JWgCGP_AD0teWpa4krRvE9VPZzvviGdbmN4jI",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/z2d-8787d71bac42d9aab00428ccb37a4fd453418761.tar.gz",
+      "version": "z2d-0.13.2-j5P_HkkVFAAtOSQPRTS7wbZLbYs7oETRn7nUKSUwDjM_",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/zf-87153bb86b75d21fbac897b738f316d449f5d0c9.tar.gz",
+      "version": "zf-0.11.0-OIRy8XCRAAB6FiMwIrtD6FqlagnFwpI6YyOu7bXeYH5J",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "github.com/rockorager/libvaxis",
+      "version": "vaxis-0.6.0-BWNV_MafDAAEzkVUvrW9NFUqnnMUoeHqrs2mecnD6D7w",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "from its repository"
+    },
+    {
+      "path": "github.com/jacobsandlund/uucode",
+      "version": "uucode-0.2.0-ZZjBPoGFVgCiflJNFc6Io8xzC67B6PA5bUkk4LT0kCxg",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "from its repository"
+    },
+    {
+      "path": "github.com/sergot/zigimg",
+      "version": "zigimg-0.1.0-8_eo2ri_FwBqF5UYiggLz4IGjHJO_n9-B6gT9Ayqg8G4",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "from its repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/zig_js-3c23860e47fdcdc5af805efb7fd0bdac5fd3e9bc.tar.gz",
+      "version": "zig_js-0.0.0-rjCAV7-GAADvMTBL7lPMuvDk7xgS9PCMIZWiOUXLZSlj",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/zig_objc-3352c12a868f8787ab71bf2ca6eab9fcfb635c52.tar.gz",
+      "version": "zig_objc-0.0.0-Ir_Sp_4tAQDXtPi51nW_jD9LOEzBvU9lofwO9Pzi6IB4",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "deps.files.ghostty.org/zig_wayland-27dda01712ddf3cb46ebd93380d88b01a7c828f8.tar.gz",
+      "version": "wayland-0.7.0-dev-lQa1klz9AQB87V0pMKMdm8JvyOx32XR9FxcWnw9wh6XZ",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "not checkable: an archive from deps.files.ghostty.org, not a repository"
+    },
+    {
+      "path": "github.com/zig-utils/zig-regex",
+      "version": "zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF",
+      "owned": false,
+      "scope": "diff",
+      "provenance": "from its repository (an archive GitHub makes from it)"
+    },
+    {
+      "path": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball",
+      "version": "zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC",
+      "owned": false,
+      "scope": "surface",
+      "provenance": "not checkable: an archive from registry.pantry.dev, not a repository"
+    },
+    {
+      "path": "codeberg.org/ziglang/translate-c",
+      "version": "translate_c-2.0.2-Q_BUWvBNBwDnyehSiuAJmdFcMYHYGA-Jc3KiYdrV2Dqx",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "from its repository"
+    },
+    {
+      "path": "codeberg.org/ziglang/arocc",
+      "version": "aro-0.0.0-JSD1QvCRNwC2O1Jkop9TO6sXb1U1vhrH8FnYK1VdEMKn",
+      "owned": false,
+      "scope": "unchanged",
+      "provenance": "from its repository"
+    },
+    {
+      "path": "github.com/rockorager/libvaxis",
+      "version": "vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt",
+      "owned": false,
+      "scope": "diff",
+      "provenance": "from its repository"
+    },
+    {
+      "path": "sqlite.org/sqlite-amalgamation",
+      "version": "3.54.1",
+      "owned": false,
+      "scope": "none",
+      "provenance": "matches its upstream release https://sqlite.org/2026/sqlite-amalgamation-3540100.zip"
+    },
+    {
+      "path": "github.com/yaml/libyaml",
+      "version": "0.2.7",
+      "owned": false,
+      "scope": "none",
+      "provenance": "matches its upstream release https://github.com/yaml/libyaml/archive/refs/tags/0.2.7.tar.gz"
+    }
+  ],
+  "units": [
+    {
+      "kind": "project",
+      "module": "github.com/jespern/marlin",
+      "from": "v0.2.2",
+      "to": "",
+      "scope": "diff",
+      "part": 1,
+      "parts": 1,
+      "packages": [
+        "github.com/jespern/marlin",
+        "github.com/jespern/marlin/src",
+        "github.com/jespern/marlin/src/client",
+        "github.com/jespern/marlin/src/client/ghostty_font",
+        "github.com/jespern/marlin/src/client/testdata",
+        "github.com/jespern/marlin/src/client/webui",
+        "github.com/jespern/marlin/src/core",
+        "github.com/jespern/marlin/src/daemon",
+        "github.com/jespern/marlin/src/daemon/c",
+        "github.com/jespern/marlin/src/daemon/guest",
+        "github.com/jespern/marlin/src/daemon/provider",
+        "github.com/jespern/marlin/src/daemon/tools",
+        "github.com/jespern/marlin/src/mobile",
+        "github.com/jespern/marlin/vendor/sqlite"
+      ],
+      "digest": "sha256:4dba3cdf8740a62a781bfe379eef87266d74f8edc939cc6addaf00c7d0b881b2",
+      "cached": false,
+      "served_by": "claude-opus-5-5",
+      "result": {
+        "summary": "This diff (v0.2.2 to v0.3.1) adds graceful daemon handover with kept guest processes, an Antigravity guest backend, agent-to-agent session tools, an MCP server with scoped bearer tokens, remote voice dictation, native macOS mic capture, a live web shell, cost diagnostics and a modular web UI. It also hardens auth and the sandbox. I checked build steps, new subprocesses, network paths, credential handling and hidden commands, and found no exfiltration, backdoor, obfuscation or unverified code execution.",
+        "verdict": "pass",
+        "findings": [
+          {
+            "severity": "info",
+            "file": "src/daemon/cost_report.zig",
+            "line": 1,
+            "title": "Reads guest agents' local usage logs",
+            "detail": "`diagnostics --cost` reads other programs' local logs: Claude Code JSONL, Codex sessions, and Antigravity SQLite DBs opened read-only. It extracts only token usage and model names for the user's own report, and the README documents this feature. Nothing leaves the machine."
+          },
+          {
+            "severity": "info",
+            "file": "src/client/commands.zig",
+            "line": 1039,
+            "title": "Hidden easter-egg screensaver command",
+            "detail": "`/lain` and `/wired` start a screensaver effect that is left out of help and autocomplete. It is purely visual and grants no access."
+          },
+          {
+            "severity": "info",
+            "file": "src/daemon/guest/keeper.zig",
+            "line": 1,
+            "title": "Kept guest processes outlive the daemon",
+            "detail": "Guest processes now run under a `marlin _keep` process and survive a daemon restart, with journals on disk. The purpose is a documented reboot handover. The daemon follows each kept guest again on its next start and stops any guest it did not hand over."
+          },
+          {
+            "severity": "info",
+            "file": "src/client/mcp_server.zig",
+            "line": 1,
+            "title": "MCP server exposes session control to token holders",
+            "detail": "A new POST /mcp endpoint lets external assistants holding bearer tokens list sessions, read transcripts, send messages and answer approvals. Tokens are made explicitly by the user, scoped read or act, and stored hashed. The web companion is now off by default."
+          },
+          {
+            "severity": "info",
+            "file": "src/daemon/sandbox.zig",
+            "line": 1,
+            "title": "Security hardening across the daemon",
+            "detail": "The diff adds a daemon auth token, a socket peer UID check, wider sandbox protected roots (config, state, daemon socket), SSRF blocking for fetch, git hook disabling, secret-env scrubbing for shells and guests, and 0600 credential writes. All of these narrow access."
+          }
+        ],
+        "capabilities": [],
+        "data_flows": [
+          {
+            "what": "Runs `git describe --always --dirty` in the source checkout to stamp dev builds; release builds use -Dversion and skip it.",
+            "to": "local git subprocess at build time",
+            "file": "build.zig"
+          },
+          {
+            "what": "Token usage totals read from Claude Code (~/.claude/projects), Codex (~/.codex/sessions) and Antigravity (~/.gemini/antigravity-cli) request logs. Only counts, model names and session titles are sent.",
+            "to": "requesting local or --remote client over the daemon socket",
+            "file": "src/daemon/cost_report.zig"
+          },
+          {
+            "what": "A kept guest's stdout, stderr, stdin lines and exit status, so a guest turn outlives a daemon restart.",
+            "to": "journal files under the daemon state dir and a Unix socket in /tmp/marlin-\u003cuid\u003e (0700)",
+            "file": "src/daemon/guest/keeper.zig"
+          },
+          {
+            "what": "Listener and lock fds, running shell PTY fds with terminal snapshots, and client handover tokens.",
+            "to": "successor marlin daemon process over a socketpair",
+            "file": "src/daemon/handover.zig"
+          },
+          {
+            "what": "Session list, transcripts, attention log; message, approve and answer actions, gated by read/act token scopes.",
+            "to": "external MCP clients holding bearer tokens, through the local web companion (POST /mcp)",
+            "file": "src/client/mcp_server.zig"
+          },
+          {
+            "what": "SHA-256 hashes of MCP bearer tokens, with their names and scopes.",
+            "to": "$XDG_STATE_HOME/marlin/web/mcp_tokens.json (0600)",
+            "file": "src/mobile/mcp_tokens.zig"
+          },
+          {
+            "what": "Random daemon authentication token that local clients present at hello.",
+            "to": "\u003cdaemon.sock\u003e.token file (0600)",
+            "file": "src/daemon/daemon.zig"
+          },
+          {
+            "what": "Injects the host's daemon auth token into a remote client's hello after SSH has authenticated the user.",
+            "to": "local daemon socket",
+            "file": "src/client/pipe.zig"
+          },
+          {
+            "what": "Microphone recordings sent as base64 WAV for transcription on the daemon's machine; local temp WAV files are deleted after use.",
+            "to": "remote daemon over the existing SSH/socket connection, and TMPDIR files",
+            "file": "src/client/voice_ui.zig"
+          },
+          {
+            "what": "Dictation audio clips, converted and transcribed locally.",
+            "to": "private temp dir, ffmpeg and the configured STT binary",
+            "file": "src/core/voice_transcribe.zig"
+          },
+          {
+            "what": "Live shell screen frames and the keystrokes typed on the phone.",
+            "to": "paired phone over WebSocket (/shell)",
+            "file": "src/client/web_shell.zig"
+          },
+          {
+            "what": "ACP JSON-RPC requests: prompts, session config and the marlin MCP bridge config including the session bridge token.",
+            "to": "local `agy acp` subprocess",
+            "file": "src/daemon/provider/agy.zig"
+          },
+          {
+            "what": "MCP bridge config carrying the per-session bridge token, and project sandbox settings.",
+            "to": "claude subprocess arguments",
+            "file": "src/daemon/provider/claude_code.zig"
+          },
+          {
+            "what": "`sh -lc` command that locates and runs marlin `_pipe` or `_rebuild` on the remote host.",
+            "to": "remote host over ssh",
+            "file": "src/client/attach.zig"
+          },
+          {
+            "what": "Write roots the owner allowed for a project.",
+            "to": "SQLite kv store",
+            "file": "src/daemon/project_permissions.zig"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "third-party",
+      "module": "github.com/ghostty-org/ghostty",
+      "from": "ghostty-1.4.1-dev-5UdBC58_nQWN3FHzqvvLtKzhOKptGc_uH9t7ejdTBGd3",
+      "to": "ghostty-1.4.1-dev-5UdBC-WprAUsUTiPXcTTEdLGjrfSlhr65tJgrgASVnsL",
+      "scope": "diff",
+      "part": 1,
+      "parts": 2,
+      "packages": [
+        "github.com/ghostty-org/ghostty",
+        "github.com/ghostty-org/ghostty/.github",
+        "github.com/ghostty-org/ghostty/.github/actions/nix-develop-prefetch",
+        "github.com/ghostty-org/ghostty/.github/scripts",
+        "github.com/ghostty-org/ghostty/.github/scripts/freebsd-vm",
+        "github.com/ghostty-org/ghostty/.github/workflows",
+        "github.com/ghostty-org/ghostty/deps",
+        "github.com/ghostty-org/ghostty/dist/cmake",
+        "github.com/ghostty-org/ghostty/dist/doxygen",
+        "github.com/ghostty-org/ghostty/dist/doxygen/pages",
+        "github.com/ghostty-org/ghostty/dist/doxygen/pages/getting-started",
+        "github.com/ghostty-org/ghostty/dist/doxygen/site/tip",
+        "github.com/ghostty-org/ghostty/dist/libghostty-vt",
+        "github.com/ghostty-org/ghostty/example/c-vt-effects",
+        "github.com/ghostty-org/ghostty/example/c-vt-static",
+        "github.com/ghostty-org/ghostty/flatpak",
+        "github.com/ghostty-org/ghostty/include/ghostty/vt",
+        "github.com/ghostty-org/ghostty/include/ghostty/vt/mouse",
+        "github.com/ghostty-org/ghostty/macos/Sources/Features/Terminal",
+        "github.com/ghostty-org/ghostty/macos/Sources/Ghostty",
+        "github.com/ghostty-org/ghostty/macos/Sources/Ghostty/Surface View",
+        "github.com/ghostty-org/ghostty/macos/Tests",
+        "github.com/ghostty-org/ghostty/nix",
+        "github.com/ghostty-org/ghostty/nix/build-support",
+        "github.com/ghostty-org/ghostty/pkg/dcimgui",
+        "github.com/ghostty-org/ghostty/pkg/fontconfig",
+        "github.com/ghostty-org/ghostty/pkg/freetype",
+        "github.com/ghostty-org/ghostty/pkg/glslang",
+        "github.com/ghostty-org/ghostty/pkg/macos",
+        "github.com/ghostty-org/ghostty/pkg/macos/foundation",
+        "github.com/ghostty-org/ghostty/pkg/simdutf",
+        "github.com/ghostty-org/ghostty/pkg/spirv-cross",
+        "github.com/ghostty-org/ghostty/po",
+        "github.com/ghostty-org/ghostty/snap",
+        "github.com/ghostty-org/ghostty/src",
+        "github.com/ghostty-org/ghostty/src/a11y",
+        "github.com/ghostty-org/ghostty/src/apprt",
+        "github.com/ghostty-org/ghostty/src/apprt/gtk",
+        "github.com/ghostty-org/ghostty/src/apprt/gtk/build",
+        "github.com/ghostty-org/ghostty/src/apprt/gtk/class",
+        "github.com/ghostty-org/ghostty/src/apprt/gtk/ext",
+        "github.com/ghostty-org/ghostty/src/apprt/gtk/ui/1.0",
+        "github.com/ghostty-org/ghostty/src/apprt/gtk/ui/1.4",
+        "github.com/ghostty-org/ghostty/src/apprt/gtk/ui/1.5",
+        "github.com/ghostty-org/ghostty/src/benchmark",
+        "github.com/ghostty-org/ghostty/src/build",
+        "github.com/ghostty-org/ghostty/src/build/docker/debian",
+        "github.com/ghostty-org/ghostty/src/cli",
+        "github.com/ghostty-org/ghostty/src/config",
+        "github.com/ghostty-org/ghostty/src/datastruct",
+        "github.com/ghostty-org/ghostty/src/extra",
+        "github.com/ghostty-org/ghostty/src/font",
+        "github.com/ghostty-org/ghostty/src/font/shaper",
+        "github.com/ghostty-org/ghostty/src/input",
+        "github.com/ghostty-org/ghostty/src/os",
+        "github.com/ghostty-org/ghostty/src/renderer",
+        "github.com/ghostty-org/ghostty/src/renderer/opengl",
+        "github.com/ghostty-org/ghostty/src/renderer/shaders",
+        "github.com/ghostty-org/ghostty/src/renderer/shaders/glsl",
+        "github.com/ghostty-org/ghostty/src/shell-integration/nushell/vendor/autoload",
+        "github.com/ghostty-org/ghostty/src/simd",
+        "github.com/ghostty-org/ghostty/src/terminal",
+        "github.com/ghostty-org/ghostty/src/terminal/c"
+      ],
+      "digest": "sha256:59bc2cf7fa6f03a44410cb2c7d7e13c2ba18e8c0ee4b72e4e43c5d141c3f2ff2",
+      "cached": false,
+      "served_by": "claude-opus-5-5",
+      "result": {
+        "summary": "This diff updates Ghostty, a terminal emulator and libghostty-vt. It adds GTK accessibility (AccessibleText), tab colors, a toggle for background opacity, Kitty drag-and-drop plumbing, terminal reflow and wrap fixes, glibc mem* forwarding, Windows/MSVC build support, test sharding, and many CI and documentation changes. I checked the build scripts, inline assembly, the new download and override scripts, the ssh terminfo install, the accessibility data exposure and the hyperlink export, and found nothing deceptive or malicious. Every external flow serves the evident features.",
+        "verdict": "pass",
+        "findings": [
+          {
+            "severity": "info",
+            "file": "src/quirks_memset.zig",
+            "line": 136,
+            "title": "Inline assembly forwards mem* to glibc",
+            "detail": "The glibc forwarding uses an inline `asm` block to define hidden `memset`, `memcpy` and `memmove` symbols that jump to glibc's versioned exports. This only reroutes the binary's own calls to libc's implementations. The design is documented at length and has a clear performance purpose. It does not hook other code."
+          },
+          {
+            "severity": "info",
+            "file": "src/build/test_runner.zig",
+            "line": 1,
+            "title": "Vendored Zig test runner with sharding",
+            "detail": "This file is a copy of Zig's upstream test runner with an added `--shard=I/N` option. It is only used for test binaries and is not compiled into the shipped app. I found no added I/O or behavior beyond splitting the test list."
+          },
+          {
+            "severity": "info",
+            "file": ".github/workflows/test.yml",
+            "line": 0,
+            "title": "CI accepts flake nixConfig",
+            "detail": "Many workflows add `accept-flake-config = true`. This lets the repository's own flake nixConfig (such as substituters) apply in CI. It affects only the CI environment, not the shipped binary."
+          },
+          {
+            "severity": "info",
+            "file": "src/terminal/formatter.zig",
+            "line": 2340,
+            "title": "HTML export now restricts hyperlink schemes",
+            "detail": "`file://` links to any host are still allowed in exported HTML, and the code notes that on Windows following one connects to that host. Overall the change tightens security: other schemes become `#` and non-printable bytes are percent-encoded."
+          },
+          {
+            "severity": "info",
+            "file": "src/cli/ssh.zig",
+            "line": 709,
+            "title": "Remote terminfo install script changed",
+            "detail": "The new `+ssh` install path runs a fixed `sh -c` script on the remote host and adds safety options. It now skips the install when ssh won't open a remote terminal. The user's credentials and forwardings are not touched beyond clearing forwardings for the helper connection."
+          }
+        ],
+        "capabilities": [],
+        "data_flows": [
+          {
+            "what": "Ghostty's xterm-ghostty terminfo entry, piped over a short-lived ControlMaster connection and installed with `sh -c 'tic ...'`. The change adds ClearAllForwardings=yes and an optional RemoteCommand=none, and skips the install when no remote terminal would be opened.",
+            "to": "the remote SSH host the user connects to with `ghostty +ssh`",
+            "file": "src/cli/ssh.zig"
+          },
+          {
+            "what": "User's ssh arguments, used to resolve user, host, port and session settings. These values become the cache key and decide whether to install terminfo.",
+            "to": "local ssh process (`ssh -G`)",
+            "file": "src/cli/ssh.zig"
+          },
+          {
+            "what": "Text of the visible terminal viewport, the caret position and the text extents, built only after an AT client starts reading. Exposing this text is the feature's purpose.",
+            "to": "Assistive technology clients such as screen readers, via GTK's AccessibleText interface and the AT-SPI D-Bus bridge",
+            "file": "src/apprt/gtk/class/surface_a11y.zig"
+          },
+          {
+            "what": "The fixed string \"Ghostty\"",
+            "to": "GLib program and application name (seen over the AT-SPI bridge)",
+            "file": "src/apprt/gtk/class/application.zig"
+          },
+          {
+            "what": "Fetch of an updated iterm2 themes tarball, pinned by hash",
+            "to": "deps.files.ghostty.org (at build time)",
+            "file": "build.zig.zon"
+          },
+          {
+            "what": "Download of the Zig toolchain tarball and its .minisig, verified against a pinned minisign public key before use. Requests carry a `?source=ghostty-ci` query string.",
+            "to": "ziglang.org and the Zig community mirrors (CI and Docker build only)",
+            "file": ".github/scripts/download-zig.sh"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "third-party",
+      "module": "github.com/ghostty-org/ghostty",
+      "from": "ghostty-1.4.1-dev-5UdBC58_nQWN3FHzqvvLtKzhOKptGc_uH9t7ejdTBGd3",
+      "to": "ghostty-1.4.1-dev-5UdBC-WprAUsUTiPXcTTEdLGjrfSlhr65tJgrgASVnsL",
+      "scope": "diff",
+      "part": 2,
+      "parts": 2,
+      "packages": [
+        "github.com/ghostty-org/ghostty/src/terminal/kitty",
+        "github.com/ghostty-org/ghostty/src/terminal/search",
+        "github.com/ghostty-org/ghostty/src/terminal/snapshot",
+        "github.com/ghostty-org/ghostty/src/terminfo",
+        "github.com/ghostty-org/ghostty/src/termio",
+        "github.com/ghostty-org/ghostty/src/unicode",
+        "github.com/ghostty-org/ghostty/test/abi"
+      ],
+      "digest": "sha256:2bacbe1a287b82e3e0c02e46a3aa2e1ce79f3cf2bab219bc212c42d0684d047f",
+      "cached": false,
+      "served_by": "claude-opus-5-5",
+      "result": {
+        "summary": "The diff adds kitty OSC 72 drag-out (drag source) support and changes drop handling to serve data on demand, only after an actual drop. It also fixes kitty graphics chunk limits, snapshot page capacity and pending-wrap restore, grapheme width for skin-tone modifiers, and clear-screen ordering, and adds ABI test data. I checked the new DnD state machines, the graphics file-path allow-list, termio changes and the test/ABI files, and found no network use, process execution, hidden behavior or data flows beyond the terminal/embedder protocol.",
+        "verdict": "pass",
+        "findings": [
+          {
+            "severity": "info",
+            "file": "src/terminal/kitty/dnd_drag.zig",
+            "line": 1,
+            "title": "Kitty DnD drag-source support added",
+            "detail": "New DragSource lets a terminal program start native OS drags (kitty OSC 72 drag-out). Data the program supplies goes only to the embedder for the native drag, with memory limits on pre-sent, image and buffered data. Each side can be disabled by the embedder through `Sides`. This is the documented protocol and matches the module's purpose."
+          },
+          {
+            "severity": "info",
+            "file": "src/terminal/kitty/dnd_drop.zig",
+            "line": 291,
+            "title": "Drop data only readable after a drop",
+            "detail": "Drop data is now read on demand from the native drop instead of being captured eagerly. Requests arriving before an actual drop are refused with EPERM, so a program cannot read drag contents that merely hover over the terminal. Requests are queued with a 128-entry cap. This tightens consent rather than weakening it."
+          },
+          {
+            "severity": "info",
+            "file": "src/terminal/kitty/graphics_exec.zig",
+            "line": 1012,
+            "title": "Kitty graphics chunk limit and replacement semantics",
+            "detail": "Chunked image loads are now checked against the storage limit on every chunk. A replaced image is deleted only when the transmission ends. These are resource-limit and correctness fixes."
+          },
+          {
+            "severity": "info",
+            "file": "src/terminal/kitty/graphics_image.zig",
+            "line": 949,
+            "title": "Temp-file directory allow-list refactored, unchanged",
+            "detail": "The `/tmp`, `/dev/shm` and macOS `/private/tmp` allow-list was moved into a constant. The set of accepted directories is unchanged."
+          },
+          {
+            "severity": "info",
+            "file": "src/termio/mailbox.zig",
+            "line": 95,
+            "title": "Mailbox push result ignored",
+            "detail": "The explicit `msg.deinit()` on a failed push was removed. With a `.forever` timeout the push should not fail, so at worst this is a theoretical leak and not a security issue."
+          },
+          {
+            "severity": "info",
+            "file": "test/abi/baseline.abi",
+            "line": 0,
+            "title": "ABI test data and script",
+            "detail": "These are a libabigail ABI baseline (XML), its metadata and a CI check script. They are not compiled into the binary, and contain no encoded payload or executable content."
+          }
+        ],
+        "capabilities": [],
+        "data_flows": [
+          {
+            "what": "Contents of a native OS drop (each requested MIME type, base64-encoded), sent only after the user actually drops onto the terminal and the client asks for it (t=r). Also drag position and MIME-list move/drop events.",
+            "to": "program running in the terminal (pty), via the OSC 72 response writer",
+            "file": "src/terminal/kitty/dnd_drop.zig"
+          },
+          {
+            "what": "Drag gesture position, drag progress reports (accepted, operation, dropped, finished) and requests for drag data on behalf of the OS drop target.",
+            "to": "program running in the terminal (pty)",
+            "file": "src/terminal/kitty/dnd_drag.zig"
+          },
+          {
+            "what": "MIME types, pre-sent data and drag images supplied by the terminal program for a drag out of the terminal, plus data streamed during the drag.",
+            "to": "embedding application (native OS drag-and-drop session)",
+            "file": "src/terminal/kitty/dnd_embed.zig"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "third-party",
+      "module": "github.com/zig-utils/zig-regex",
+      "from": "zig_regex-0.2.1-omky0ZgdGQA1p3_ZDMPQ2PxIxqVzXZH8NhVTeHal08R3",
+      "to": "zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF",
+      "scope": "diff",
+      "part": 1,
+      "parts": 1,
+      "packages": [
+        "github.com/zig-utils/zig-regex",
+        "github.com/zig-utils/zig-regex/src",
+        "github.com/zig-utils/zig-regex/src/literals",
+        "github.com/zig-utils/zig-regex/src/testdata"
+      ],
+      "digest": "sha256:d718dbea10f5d62986bc2fb6ddb271dd09cfb2b25711337e608735beda8e608e",
+      "cached": false,
+      "served_by": "claude-opus-5-5",
+      "result": {
+        "summary": "This update (0.2.1 to 0.5.2) adds byte mode, serialisable allocation-free Program/Scratch matchers, a bounded-backtracking `bt` engine, required-factor analysis and multi-literal engines (Teddy, Aho-Corasick, Bloom prefilter). It also refactors recursive tree walks into iterative ones and fixes ECMAScript semantics. I reviewed the build script and manifest changes, the inline SIMD assembly, the blob loaders, the test fixtures and every new source file. None of them accesses the network, files, environment, processes or anything else outside pure in-memory regex matching. The only new external dependency is a lazy, hash-pinned benchmark package that is fetched only in root builds.",
+        "verdict": "pass",
+        "findings": [
+          {
+            "severity": "info",
+            "file": "github.com/zig-utils/zig-regex@zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF/build.zig.zon",
+            "line": 5,
+            "title": "New lazy, hash-pinned benchmark dependency used only in root builds",
+            "detail": "build.zig.zon adds a lazy dependency `bench` fetched from registry.pantry.dev with a pinned content hash. addBenchSuite in build.zig resolves it only when this package is the root build (`if (!b.isRoot()) return;` comes before `b.lazyDependency`). A consumer that depends on zig-regex never fetches or runs it."
+          },
+          {
+            "severity": "info",
+            "file": "github.com/zig-utils/zig-regex@zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF/build.zig",
+            "line": 300,
+            "title": "Build script changes add only test and benchmark steps",
+            "detail": "The build script adds test, benchmark and executable steps (bytes_mode, program, bt, factors, literals, pcre2_diff, scratch_bench, bench_crs). They only compile and run in-repo test and benchmark sources when those steps are invoked. They do no network or file access and generate no code."
+          },
+          {
+            "severity": "info",
+            "file": "github.com/zig-utils/zig-regex@zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF/src/literals/simd.zig",
+            "line": 44,
+            "title": "Inline assembly for SIMD byte shuffles",
+            "detail": "lookup16 and lookup use inline assembly (aarch64 `tbl`, x86 `pshufb`/`vpshufb`) for runtime nibble-table shuffles in the Teddy and shufti literal searchers. On other targets a portable scalar fallback is used, and a test checks the assembly against that fallback. This is ordinary SIMD optimisation."
+          },
+          {
+            "severity": "info",
+            "file": "github.com/zig-utils/zig-regex@zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF/src/literals/aho_corasick.zig",
+            "line": 170,
+            "title": "Documented unchecked blob loader",
+            "detail": "AhoCorasick.loadUnchecked skips structural validation of a serialised blob. Its documentation says this is only for blobs whose integrity is established otherwise. A corrupt blob passed to it could cause out-of-bounds reads. This is an exposed API footgun, not hidden behaviour; the default `load` validates every index."
+          },
+          {
+            "severity": "info",
+            "file": "github.com/zig-utils/zig-regex@zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF/src/testdata/case_invariant_sets_oracle.cjs",
+            "line": 1,
+            "title": "Test oracle script and fixture data, used only by tests",
+            "detail": "case_invariant_sets_oracle.cjs is a small Node script that generated the expected test results in the JSON test data. Nothing in the build or the library runs it. The JSON files are @embedFile'd only by tests in regex.zig."
+          }
+        ],
+        "capabilities": [],
+        "data_flows": []
+      }
+    },
+    {
+      "kind": "third-party",
+      "module": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball",
+      "from": "",
+      "to": "zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC",
+      "scope": "surface",
+      "part": 1,
+      "parts": 1,
+      "packages": [
+        "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball",
+        "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball/src"
+      ],
+      "digest": "sha256:714b2fb952a4f70159f0be6e32b9aaccd9530e32a2839538f2a2a0a01dd51875",
+      "cached": false,
+      "served_by": "claude-opus-5-5",
+      "result": {
+        "summary": "zig-bench is a benchmarking library. The surface reviewed is its build.zig, which wires modules, examples and tests with no build-time side effects; its build.zig.zon, which has no dependencies; and src/process.zig. process.zig spawns a caller-specified command, drives it via stdin or a local Unix socket, and samples its memory through /proc or proc_pid_rusage. No exfiltration, payloads, hidden behaviour or persistence was found; every process, file and socket operation is caller-directed and fits the module's documented purpose.",
+        "verdict": "pass",
+        "findings": [
+          {
+            "severity": "info",
+            "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/build.zig",
+            "line": 1,
+            "title": "Build script is plain module and step wiring",
+            "detail": "The build script only declares modules, example executables, tests and build steps. It has no system commands, downloads, code generation or file writes that run when a dependent builds the library. The examples and tests it references are not in build.zig.zon's paths, so they are absent from the package. Their steps would fail only if someone invoked them, and they are never compiled into a dependent."
+          },
+          {
+            "severity": "info",
+            "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/src/process.zig",
+            "line": 326,
+            "title": "External-process benchmarking matches stated purpose",
+            "detail": "process.zig spawns a command the caller chooses. It samples that child's memory from /proc/\u003cpid\u003e/smaps_rollup on Linux, or proc_pid_rusage via extern C on macOS. It can feed the child stdin or connect to a local Unix socket at a caller-given path, and it sends SIGKILL to the child on timeout or sampling failure. All of this matches the module's documented purpose of benchmarking an external process. It reads no other processes' data, contacts no network hosts, and has no hidden behaviour."
+          }
+        ],
+        "capabilities": [],
+        "data_flows": [
+          {
+            "what": "The command line and environment map the caller passes in Options",
+            "to": "A child process the caller spawns via std.process.spawn with caller-supplied argv, cwd and environment",
+            "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/src/process.zig"
+          },
+          {
+            "what": "Caller-supplied bytes (Driver.stdin_bytes) or the contents of a caller-named file (Driver.stdin_file)",
+            "to": "The child process's stdin pipe",
+            "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/src/process.zig"
+          },
+          {
+            "what": "The caller-supplied request bytes; the response is only counted, then discarded",
+            "to": "A local Unix domain socket at a caller-supplied path, served by the benchmarked child",
+            "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/src/process.zig"
+          },
+          {
+            "what": "Benchmark results: command line, exit status, timings, memory samples and summaries",
+            "to": "A caller-provided Io.Writer (Result.writeJson / Gate.Outcome.print)",
+            "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/src/process.zig"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "third-party",
+      "module": "github.com/rockorager/libvaxis",
+      "from": "vaxis-0.6.0-BWNV_MafDAAEzkVUvrW9NFUqnnMUoeHqrs2mecnD6D7w",
+      "to": "vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt",
+      "scope": "diff",
+      "part": 1,
+      "parts": 1,
+      "packages": [
+        "github.com/rockorager/libvaxis",
+        "github.com/rockorager/libvaxis/include",
+        "github.com/rockorager/libvaxis/src",
+        "github.com/rockorager/libvaxis/src/vxfw",
+        "github.com/rockorager/libvaxis/src/widgets"
+      ],
+      "digest": "sha256:538754ae73e5287e5d256c9d5b986ca225e0eab5ed0be1f17083e9f5303e605c",
+      "cached": false,
+      "served_by": "claude-opus-5-5",
+      "result": {
+        "summary": "This diff updates libvaxis, a terminal UI library. It removes the zigimg dependency so images are sent raw to the terminal, bumps the pinned uucode commit, and adds the OSC 7501 program status protocol and XTVERSION capture. It also reworks cursor-position probe bookkeeping, fixes parser, word-wrap and termios handling, and adds a password-style cell mask to TextInput. I checked every changed file: all output goes only to the application's own terminal, and I found no network use, execution, secret access, persistence, obfuscation or hidden behaviour.",
+        "verdict": "pass",
+        "findings": [
+          {
+            "severity": "info",
+            "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/build.zig.zon",
+            "line": 7,
+            "title": "Dependency changes: zigimg removed, uucode bumped",
+            "detail": "The zigimg dependency is dropped. loadImage now sends PNG files to the terminal unchanged after checking the signature and IHDR size, and transmitImage takes raw bytes. This shrinks the dependency surface. The uucode dependency is moved to a new pinned commit and hash, which explains the switch to uucode.grapheme.utf8Iterator in gwidth, unicode and TextView."
+          },
+          {
+            "severity": "info",
+            "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/Vaxis.zig",
+            "line": 1319,
+            "title": "loadImage reads files with no size limit",
+            "detail": "For .path sources, loadImage reads the whole file with readFileAlloc(..., .unlimited) before checking that it is a PNG. The path comes from the calling application, so a huge or non-PNG path costs memory. This is a robustness issue, not a malicious one."
+          },
+          {
+            "severity": "info",
+            "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/tty.zig",
+            "line": 259,
+            "title": "Direct termios ioctls on Linux",
+            "detail": "On Linux, tcgetattr and tcsetattr now go through std.os.linux syscalls instead of libc. The stated reason is a mismatch between the kernel and glibc termios struct sizes. Only the attributes of the tty already being opened are changed, so this is a legitimate fix."
+          },
+          {
+            "severity": "info",
+            "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/Parser.zig",
+            "line": 470,
+            "title": "New terminal reply parsing",
+            "detail": "The parser now decodes DCS XTVERSION replies and OSC 7501 capability replies, stores the terminal identity in caps, and gets stricter UTF-8, alt-prefix and modifyOtherKeys handling. Cursor-probe accounting moves under a mutex. All of this is terminal input handling that fits a TUI library."
+          }
+        ],
+        "capabilities": [],
+        "data_flows": [
+          {
+            "what": "OSC 7501 program status reports and clears: state, record id, kind, progress, app name, and base64-encoded sanitized title and message supplied by the calling application",
+            "to": "the controlling terminal (tty writer)",
+            "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/Vaxis.zig"
+          },
+          {
+            "what": "Capability query sequences, now including the OSC 7501 '?' program status query, sent before DA1",
+            "to": "the controlling terminal (tty writer)",
+            "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/Vaxis.zig"
+          },
+          {
+            "what": "Image bytes: a PNG read from a caller-given path or memory, or caller-supplied raw RGB/RGBA pixels, base64-encoded and transmitted. This replaces decoding with zigimg.",
+            "to": "the controlling terminal via kitty graphics protocol",
+            "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/Vaxis.zig"
+          }
+        ]
+      }
+    }
+  ],
+  "verdict": "certified",
+  "reasons": null
+}

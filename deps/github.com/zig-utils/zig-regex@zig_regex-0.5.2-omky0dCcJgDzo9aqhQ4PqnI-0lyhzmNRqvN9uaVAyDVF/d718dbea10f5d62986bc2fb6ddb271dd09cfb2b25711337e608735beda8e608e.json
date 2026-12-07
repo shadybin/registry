@@ -1,0 +1,61 @@
+{
+  "kind": "third-party",
+  "module": "github.com/zig-utils/zig-regex",
+  "from": "zig_regex-0.2.1-omky0ZgdGQA1p3_ZDMPQ2PxIxqVzXZH8NhVTeHal08R3",
+  "to": "zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF",
+  "scope": "diff",
+  "part": 1,
+  "parts": 1,
+  "packages": [
+    "github.com/zig-utils/zig-regex",
+    "github.com/zig-utils/zig-regex/src",
+    "github.com/zig-utils/zig-regex/src/literals",
+    "github.com/zig-utils/zig-regex/src/testdata"
+  ],
+  "digest": "sha256:d718dbea10f5d62986bc2fb6ddb271dd09cfb2b25711337e608735beda8e608e",
+  "cached": false,
+  "served_by": "claude-opus-5-5",
+  "result": {
+    "summary": "This update (0.2.1 to 0.5.2) adds byte mode, serialisable allocation-free Program/Scratch matchers, a bounded-backtracking `bt` engine, required-factor analysis and multi-literal engines (Teddy, Aho-Corasick, Bloom prefilter). It also refactors recursive tree walks into iterative ones and fixes ECMAScript semantics. I reviewed the build script and manifest changes, the inline SIMD assembly, the blob loaders, the test fixtures and every new source file. None of them accesses the network, files, environment, processes or anything else outside pure in-memory regex matching. The only new external dependency is a lazy, hash-pinned benchmark package that is fetched only in root builds.",
+    "verdict": "pass",
+    "findings": [
+      {
+        "severity": "info",
+        "file": "github.com/zig-utils/zig-regex@zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF/build.zig.zon",
+        "line": 5,
+        "title": "New lazy, hash-pinned benchmark dependency used only in root builds",
+        "detail": "build.zig.zon adds a lazy dependency `bench` fetched from registry.pantry.dev with a pinned content hash. addBenchSuite in build.zig resolves it only when this package is the root build (`if (!b.isRoot()) return;` comes before `b.lazyDependency`). A consumer that depends on zig-regex never fetches or runs it."
+      },
+      {
+        "severity": "info",
+        "file": "github.com/zig-utils/zig-regex@zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF/build.zig",
+        "line": 300,
+        "title": "Build script changes add only test and benchmark steps",
+        "detail": "The build script adds test, benchmark and executable steps (bytes_mode, program, bt, factors, literals, pcre2_diff, scratch_bench, bench_crs). They only compile and run in-repo test and benchmark sources when those steps are invoked. They do no network or file access and generate no code."
+      },
+      {
+        "severity": "info",
+        "file": "github.com/zig-utils/zig-regex@zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF/src/literals/simd.zig",
+        "line": 44,
+        "title": "Inline assembly for SIMD byte shuffles",
+        "detail": "lookup16 and lookup use inline assembly (aarch64 `tbl`, x86 `pshufb`/`vpshufb`) for runtime nibble-table shuffles in the Teddy and shufti literal searchers. On other targets a portable scalar fallback is used, and a test checks the assembly against that fallback. This is ordinary SIMD optimisation."
+      },
+      {
+        "severity": "info",
+        "file": "github.com/zig-utils/zig-regex@zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF/src/literals/aho_corasick.zig",
+        "line": 170,
+        "title": "Documented unchecked blob loader",
+        "detail": "AhoCorasick.loadUnchecked skips structural validation of a serialised blob. Its documentation says this is only for blobs whose integrity is established otherwise. A corrupt blob passed to it could cause out-of-bounds reads. This is an exposed API footgun, not hidden behaviour; the default `load` validates every index."
+      },
+      {
+        "severity": "info",
+        "file": "github.com/zig-utils/zig-regex@zig_regex-0.5.2-omky0dCcJgDzo9aqhQ4PqnI-0lyhzmNRqvN9uaVAyDVF/src/testdata/case_invariant_sets_oracle.cjs",
+        "line": 1,
+        "title": "Test oracle script and fixture data, used only by tests",
+        "detail": "case_invariant_sets_oracle.cjs is a small Node script that generated the expected test results in the JSON test data. Nothing in the build or the library runs it. The JSON files are @embedFile'd only by tests in regex.zig."
+      }
+    ],
+    "capabilities": [],
+    "data_flows": []
+  }
+}

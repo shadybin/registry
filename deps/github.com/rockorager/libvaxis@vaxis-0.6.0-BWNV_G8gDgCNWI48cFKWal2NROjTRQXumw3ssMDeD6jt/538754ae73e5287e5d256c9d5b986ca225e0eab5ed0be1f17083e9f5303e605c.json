@@ -1,0 +1,71 @@
+{
+  "kind": "third-party",
+  "module": "github.com/rockorager/libvaxis",
+  "from": "vaxis-0.6.0-BWNV_MafDAAEzkVUvrW9NFUqnnMUoeHqrs2mecnD6D7w",
+  "to": "vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt",
+  "scope": "diff",
+  "part": 1,
+  "parts": 1,
+  "packages": [
+    "github.com/rockorager/libvaxis",
+    "github.com/rockorager/libvaxis/include",
+    "github.com/rockorager/libvaxis/src",
+    "github.com/rockorager/libvaxis/src/vxfw",
+    "github.com/rockorager/libvaxis/src/widgets"
+  ],
+  "digest": "sha256:538754ae73e5287e5d256c9d5b986ca225e0eab5ed0be1f17083e9f5303e605c",
+  "cached": false,
+  "served_by": "claude-opus-5-5",
+  "result": {
+    "summary": "This diff updates libvaxis, a terminal UI library. It removes the zigimg dependency so images are sent raw to the terminal, bumps the pinned uucode commit, and adds the OSC 7501 program status protocol and XTVERSION capture. It also reworks cursor-position probe bookkeeping, fixes parser, word-wrap and termios handling, and adds a password-style cell mask to TextInput. I checked every changed file: all output goes only to the application's own terminal, and I found no network use, execution, secret access, persistence, obfuscation or hidden behaviour.",
+    "verdict": "pass",
+    "findings": [
+      {
+        "severity": "info",
+        "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/build.zig.zon",
+        "line": 7,
+        "title": "Dependency changes: zigimg removed, uucode bumped",
+        "detail": "The zigimg dependency is dropped. loadImage now sends PNG files to the terminal unchanged after checking the signature and IHDR size, and transmitImage takes raw bytes. This shrinks the dependency surface. The uucode dependency is moved to a new pinned commit and hash, which explains the switch to uucode.grapheme.utf8Iterator in gwidth, unicode and TextView."
+      },
+      {
+        "severity": "info",
+        "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/Vaxis.zig",
+        "line": 1319,
+        "title": "loadImage reads files with no size limit",
+        "detail": "For .path sources, loadImage reads the whole file with readFileAlloc(..., .unlimited) before checking that it is a PNG. The path comes from the calling application, so a huge or non-PNG path costs memory. This is a robustness issue, not a malicious one."
+      },
+      {
+        "severity": "info",
+        "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/tty.zig",
+        "line": 259,
+        "title": "Direct termios ioctls on Linux",
+        "detail": "On Linux, tcgetattr and tcsetattr now go through std.os.linux syscalls instead of libc. The stated reason is a mismatch between the kernel and glibc termios struct sizes. Only the attributes of the tty already being opened are changed, so this is a legitimate fix."
+      },
+      {
+        "severity": "info",
+        "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/Parser.zig",
+        "line": 470,
+        "title": "New terminal reply parsing",
+        "detail": "The parser now decodes DCS XTVERSION replies and OSC 7501 capability replies, stores the terminal identity in caps, and gets stricter UTF-8, alt-prefix and modifyOtherKeys handling. Cursor-probe accounting moves under a mutex. All of this is terminal input handling that fits a TUI library."
+      }
+    ],
+    "capabilities": [],
+    "data_flows": [
+      {
+        "what": "OSC 7501 program status reports and clears: state, record id, kind, progress, app name, and base64-encoded sanitized title and message supplied by the calling application",
+        "to": "the controlling terminal (tty writer)",
+        "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/Vaxis.zig"
+      },
+      {
+        "what": "Capability query sequences, now including the OSC 7501 '?' program status query, sent before DA1",
+        "to": "the controlling terminal (tty writer)",
+        "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/Vaxis.zig"
+      },
+      {
+        "what": "Image bytes: a PNG read from a caller-given path or memory, or caller-supplied raw RGB/RGBA pixels, base64-encoded and transmitted. This replaces decoding with zigimg.",
+        "to": "the controlling terminal via kitty graphics protocol",
+        "file": "github.com/rockorager/libvaxis@vaxis-0.6.0-BWNV_G8gDgCNWI48cFKWal2NROjTRQXumw3ssMDeD6jt/src/Vaxis.zig"
+      }
+    ]
+  }
+}

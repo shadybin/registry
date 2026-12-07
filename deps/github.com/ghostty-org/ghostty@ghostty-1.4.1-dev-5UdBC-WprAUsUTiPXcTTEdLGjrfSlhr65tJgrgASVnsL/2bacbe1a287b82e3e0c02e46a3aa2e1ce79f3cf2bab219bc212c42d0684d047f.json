@@ -1,0 +1,87 @@
+{
+  "kind": "third-party",
+  "module": "github.com/ghostty-org/ghostty",
+  "from": "ghostty-1.4.1-dev-5UdBC58_nQWN3FHzqvvLtKzhOKptGc_uH9t7ejdTBGd3",
+  "to": "ghostty-1.4.1-dev-5UdBC-WprAUsUTiPXcTTEdLGjrfSlhr65tJgrgASVnsL",
+  "scope": "diff",
+  "part": 2,
+  "parts": 2,
+  "packages": [
+    "github.com/ghostty-org/ghostty/src/terminal/kitty",
+    "github.com/ghostty-org/ghostty/src/terminal/search",
+    "github.com/ghostty-org/ghostty/src/terminal/snapshot",
+    "github.com/ghostty-org/ghostty/src/terminfo",
+    "github.com/ghostty-org/ghostty/src/termio",
+    "github.com/ghostty-org/ghostty/src/unicode",
+    "github.com/ghostty-org/ghostty/test/abi"
+  ],
+  "digest": "sha256:2bacbe1a287b82e3e0c02e46a3aa2e1ce79f3cf2bab219bc212c42d0684d047f",
+  "cached": false,
+  "served_by": "claude-opus-5-5",
+  "result": {
+    "summary": "The diff adds kitty OSC 72 drag-out (drag source) support and changes drop handling to serve data on demand, only after an actual drop. It also fixes kitty graphics chunk limits, snapshot page capacity and pending-wrap restore, grapheme width for skin-tone modifiers, and clear-screen ordering, and adds ABI test data. I checked the new DnD state machines, the graphics file-path allow-list, termio changes and the test/ABI files, and found no network use, process execution, hidden behavior or data flows beyond the terminal/embedder protocol.",
+    "verdict": "pass",
+    "findings": [
+      {
+        "severity": "info",
+        "file": "src/terminal/kitty/dnd_drag.zig",
+        "line": 1,
+        "title": "Kitty DnD drag-source support added",
+        "detail": "New DragSource lets a terminal program start native OS drags (kitty OSC 72 drag-out). Data the program supplies goes only to the embedder for the native drag, with memory limits on pre-sent, image and buffered data. Each side can be disabled by the embedder through `Sides`. This is the documented protocol and matches the module's purpose."
+      },
+      {
+        "severity": "info",
+        "file": "src/terminal/kitty/dnd_drop.zig",
+        "line": 291,
+        "title": "Drop data only readable after a drop",
+        "detail": "Drop data is now read on demand from the native drop instead of being captured eagerly. Requests arriving before an actual drop are refused with EPERM, so a program cannot read drag contents that merely hover over the terminal. Requests are queued with a 128-entry cap. This tightens consent rather than weakening it."
+      },
+      {
+        "severity": "info",
+        "file": "src/terminal/kitty/graphics_exec.zig",
+        "line": 1012,
+        "title": "Kitty graphics chunk limit and replacement semantics",
+        "detail": "Chunked image loads are now checked against the storage limit on every chunk. A replaced image is deleted only when the transmission ends. These are resource-limit and correctness fixes."
+      },
+      {
+        "severity": "info",
+        "file": "src/terminal/kitty/graphics_image.zig",
+        "line": 949,
+        "title": "Temp-file directory allow-list refactored, unchanged",
+        "detail": "The `/tmp`, `/dev/shm` and macOS `/private/tmp` allow-list was moved into a constant. The set of accepted directories is unchanged."
+      },
+      {
+        "severity": "info",
+        "file": "src/termio/mailbox.zig",
+        "line": 95,
+        "title": "Mailbox push result ignored",
+        "detail": "The explicit `msg.deinit()` on a failed push was removed. With a `.forever` timeout the push should not fail, so at worst this is a theoretical leak and not a security issue."
+      },
+      {
+        "severity": "info",
+        "file": "test/abi/baseline.abi",
+        "line": 0,
+        "title": "ABI test data and script",
+        "detail": "These are a libabigail ABI baseline (XML), its metadata and a CI check script. They are not compiled into the binary, and contain no encoded payload or executable content."
+      }
+    ],
+    "capabilities": [],
+    "data_flows": [
+      {
+        "what": "Contents of a native OS drop (each requested MIME type, base64-encoded), sent only after the user actually drops onto the terminal and the client asks for it (t=r). Also drag position and MIME-list move/drop events.",
+        "to": "program running in the terminal (pty), via the OSC 72 response writer",
+        "file": "src/terminal/kitty/dnd_drop.zig"
+      },
+      {
+        "what": "Drag gesture position, drag progress reports (accepted, operation, dropped, finished) and requests for drag data on behalf of the OS drop target.",
+        "to": "program running in the terminal (pty)",
+        "file": "src/terminal/kitty/dnd_drag.zig"
+      },
+      {
+        "what": "MIME types, pre-sent data and drag images supplied by the terminal program for a drag out of the terminal, plus data streamed during the drag.",
+        "to": "embedding application (native OS drag-and-drop session)",
+        "file": "src/terminal/kitty/dnd_embed.zig"
+      }
+    ]
+  }
+}

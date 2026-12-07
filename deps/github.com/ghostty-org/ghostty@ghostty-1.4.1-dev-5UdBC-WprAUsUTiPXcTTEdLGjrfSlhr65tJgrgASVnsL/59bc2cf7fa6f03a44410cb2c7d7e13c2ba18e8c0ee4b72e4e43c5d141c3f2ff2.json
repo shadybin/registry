@@ -1,0 +1,151 @@
+{
+  "kind": "third-party",
+  "module": "github.com/ghostty-org/ghostty",
+  "from": "ghostty-1.4.1-dev-5UdBC58_nQWN3FHzqvvLtKzhOKptGc_uH9t7ejdTBGd3",
+  "to": "ghostty-1.4.1-dev-5UdBC-WprAUsUTiPXcTTEdLGjrfSlhr65tJgrgASVnsL",
+  "scope": "diff",
+  "part": 1,
+  "parts": 2,
+  "packages": [
+    "github.com/ghostty-org/ghostty",
+    "github.com/ghostty-org/ghostty/.github",
+    "github.com/ghostty-org/ghostty/.github/actions/nix-develop-prefetch",
+    "github.com/ghostty-org/ghostty/.github/scripts",
+    "github.com/ghostty-org/ghostty/.github/scripts/freebsd-vm",
+    "github.com/ghostty-org/ghostty/.github/workflows",
+    "github.com/ghostty-org/ghostty/deps",
+    "github.com/ghostty-org/ghostty/dist/cmake",
+    "github.com/ghostty-org/ghostty/dist/doxygen",
+    "github.com/ghostty-org/ghostty/dist/doxygen/pages",
+    "github.com/ghostty-org/ghostty/dist/doxygen/pages/getting-started",
+    "github.com/ghostty-org/ghostty/dist/doxygen/site/tip",
+    "github.com/ghostty-org/ghostty/dist/libghostty-vt",
+    "github.com/ghostty-org/ghostty/example/c-vt-effects",
+    "github.com/ghostty-org/ghostty/example/c-vt-static",
+    "github.com/ghostty-org/ghostty/flatpak",
+    "github.com/ghostty-org/ghostty/include/ghostty/vt",
+    "github.com/ghostty-org/ghostty/include/ghostty/vt/mouse",
+    "github.com/ghostty-org/ghostty/macos/Sources/Features/Terminal",
+    "github.com/ghostty-org/ghostty/macos/Sources/Ghostty",
+    "github.com/ghostty-org/ghostty/macos/Sources/Ghostty/Surface View",
+    "github.com/ghostty-org/ghostty/macos/Tests",
+    "github.com/ghostty-org/ghostty/nix",
+    "github.com/ghostty-org/ghostty/nix/build-support",
+    "github.com/ghostty-org/ghostty/pkg/dcimgui",
+    "github.com/ghostty-org/ghostty/pkg/fontconfig",
+    "github.com/ghostty-org/ghostty/pkg/freetype",
+    "github.com/ghostty-org/ghostty/pkg/glslang",
+    "github.com/ghostty-org/ghostty/pkg/macos",
+    "github.com/ghostty-org/ghostty/pkg/macos/foundation",
+    "github.com/ghostty-org/ghostty/pkg/simdutf",
+    "github.com/ghostty-org/ghostty/pkg/spirv-cross",
+    "github.com/ghostty-org/ghostty/po",
+    "github.com/ghostty-org/ghostty/snap",
+    "github.com/ghostty-org/ghostty/src",
+    "github.com/ghostty-org/ghostty/src/a11y",
+    "github.com/ghostty-org/ghostty/src/apprt",
+    "github.com/ghostty-org/ghostty/src/apprt/gtk",
+    "github.com/ghostty-org/ghostty/src/apprt/gtk/build",
+    "github.com/ghostty-org/ghostty/src/apprt/gtk/class",
+    "github.com/ghostty-org/ghostty/src/apprt/gtk/ext",
+    "github.com/ghostty-org/ghostty/src/apprt/gtk/ui/1.0",
+    "github.com/ghostty-org/ghostty/src/apprt/gtk/ui/1.4",
+    "github.com/ghostty-org/ghostty/src/apprt/gtk/ui/1.5",
+    "github.com/ghostty-org/ghostty/src/benchmark",
+    "github.com/ghostty-org/ghostty/src/build",
+    "github.com/ghostty-org/ghostty/src/build/docker/debian",
+    "github.com/ghostty-org/ghostty/src/cli",
+    "github.com/ghostty-org/ghostty/src/config",
+    "github.com/ghostty-org/ghostty/src/datastruct",
+    "github.com/ghostty-org/ghostty/src/extra",
+    "github.com/ghostty-org/ghostty/src/font",
+    "github.com/ghostty-org/ghostty/src/font/shaper",
+    "github.com/ghostty-org/ghostty/src/input",
+    "github.com/ghostty-org/ghostty/src/os",
+    "github.com/ghostty-org/ghostty/src/renderer",
+    "github.com/ghostty-org/ghostty/src/renderer/opengl",
+    "github.com/ghostty-org/ghostty/src/renderer/shaders",
+    "github.com/ghostty-org/ghostty/src/renderer/shaders/glsl",
+    "github.com/ghostty-org/ghostty/src/shell-integration/nushell/vendor/autoload",
+    "github.com/ghostty-org/ghostty/src/simd",
+    "github.com/ghostty-org/ghostty/src/terminal",
+    "github.com/ghostty-org/ghostty/src/terminal/c"
+  ],
+  "digest": "sha256:59bc2cf7fa6f03a44410cb2c7d7e13c2ba18e8c0ee4b72e4e43c5d141c3f2ff2",
+  "cached": false,
+  "served_by": "claude-opus-5-5",
+  "result": {
+    "summary": "This diff updates Ghostty, a terminal emulator and libghostty-vt. It adds GTK accessibility (AccessibleText), tab colors, a toggle for background opacity, Kitty drag-and-drop plumbing, terminal reflow and wrap fixes, glibc mem* forwarding, Windows/MSVC build support, test sharding, and many CI and documentation changes. I checked the build scripts, inline assembly, the new download and override scripts, the ssh terminfo install, the accessibility data exposure and the hyperlink export, and found nothing deceptive or malicious. Every external flow serves the evident features.",
+    "verdict": "pass",
+    "findings": [
+      {
+        "severity": "info",
+        "file": "src/quirks_memset.zig",
+        "line": 136,
+        "title": "Inline assembly forwards mem* to glibc",
+        "detail": "The glibc forwarding uses an inline `asm` block to define hidden `memset`, `memcpy` and `memmove` symbols that jump to glibc's versioned exports. This only reroutes the binary's own calls to libc's implementations. The design is documented at length and has a clear performance purpose. It does not hook other code."
+      },
+      {
+        "severity": "info",
+        "file": "src/build/test_runner.zig",
+        "line": 1,
+        "title": "Vendored Zig test runner with sharding",
+        "detail": "This file is a copy of Zig's upstream test runner with an added `--shard=I/N` option. It is only used for test binaries and is not compiled into the shipped app. I found no added I/O or behavior beyond splitting the test list."
+      },
+      {
+        "severity": "info",
+        "file": ".github/workflows/test.yml",
+        "line": 0,
+        "title": "CI accepts flake nixConfig",
+        "detail": "Many workflows add `accept-flake-config = true`. This lets the repository's own flake nixConfig (such as substituters) apply in CI. It affects only the CI environment, not the shipped binary."
+      },
+      {
+        "severity": "info",
+        "file": "src/terminal/formatter.zig",
+        "line": 2340,
+        "title": "HTML export now restricts hyperlink schemes",
+        "detail": "`file://` links to any host are still allowed in exported HTML, and the code notes that on Windows following one connects to that host. Overall the change tightens security: other schemes become `#` and non-printable bytes are percent-encoded."
+      },
+      {
+        "severity": "info",
+        "file": "src/cli/ssh.zig",
+        "line": 709,
+        "title": "Remote terminfo install script changed",
+        "detail": "The new `+ssh` install path runs a fixed `sh -c` script on the remote host and adds safety options. It now skips the install when ssh won't open a remote terminal. The user's credentials and forwardings are not touched beyond clearing forwardings for the helper connection."
+      }
+    ],
+    "capabilities": [],
+    "data_flows": [
+      {
+        "what": "Ghostty's xterm-ghostty terminfo entry, piped over a short-lived ControlMaster connection and installed with `sh -c 'tic ...'`. The change adds ClearAllForwardings=yes and an optional RemoteCommand=none, and skips the install when no remote terminal would be opened.",
+        "to": "the remote SSH host the user connects to with `ghostty +ssh`",
+        "file": "src/cli/ssh.zig"
+      },
+      {
+        "what": "User's ssh arguments, used to resolve user, host, port and session settings. These values become the cache key and decide whether to install terminfo.",
+        "to": "local ssh process (`ssh -G`)",
+        "file": "src/cli/ssh.zig"
+      },
+      {
+        "what": "Text of the visible terminal viewport, the caret position and the text extents, built only after an AT client starts reading. Exposing this text is the feature's purpose.",
+        "to": "Assistive technology clients such as screen readers, via GTK's AccessibleText interface and the AT-SPI D-Bus bridge",
+        "file": "src/apprt/gtk/class/surface_a11y.zig"
+      },
+      {
+        "what": "The fixed string \"Ghostty\"",
+        "to": "GLib program and application name (seen over the AT-SPI bridge)",
+        "file": "src/apprt/gtk/class/application.zig"
+      },
+      {
+        "what": "Fetch of an updated iterm2 themes tarball, pinned by hash",
+        "to": "deps.files.ghostty.org (at build time)",
+        "file": "build.zig.zon"
+      },
+      {
+        "what": "Download of the Zig toolchain tarball and its .minisig, verified against a pinned minisign public key before use. Requests carry a `?source=ghostty-ci` query string.",
+        "to": "ziglang.org and the Zig community mirrors (CI and Docker build only)",
+        "file": ".github/scripts/download-zig.sh"
+      }
+    ]
+  }
+}

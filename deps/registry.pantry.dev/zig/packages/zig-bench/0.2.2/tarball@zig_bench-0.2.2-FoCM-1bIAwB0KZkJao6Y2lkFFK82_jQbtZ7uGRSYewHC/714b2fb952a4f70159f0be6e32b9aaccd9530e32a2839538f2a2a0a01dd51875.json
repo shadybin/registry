@@ -1,0 +1,59 @@
+{
+  "kind": "third-party",
+  "module": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball",
+  "from": "",
+  "to": "zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC",
+  "scope": "surface",
+  "part": 1,
+  "parts": 1,
+  "packages": [
+    "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball",
+    "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball/src"
+  ],
+  "digest": "sha256:714b2fb952a4f70159f0be6e32b9aaccd9530e32a2839538f2a2a0a01dd51875",
+  "cached": false,
+  "served_by": "claude-opus-5-5",
+  "result": {
+    "summary": "zig-bench is a benchmarking library. The surface reviewed is its build.zig, which wires modules, examples and tests with no build-time side effects; its build.zig.zon, which has no dependencies; and src/process.zig. process.zig spawns a caller-specified command, drives it via stdin or a local Unix socket, and samples its memory through /proc or proc_pid_rusage. No exfiltration, payloads, hidden behaviour or persistence was found; every process, file and socket operation is caller-directed and fits the module's documented purpose.",
+    "verdict": "pass",
+    "findings": [
+      {
+        "severity": "info",
+        "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/build.zig",
+        "line": 1,
+        "title": "Build script is plain module and step wiring",
+        "detail": "The build script only declares modules, example executables, tests and build steps. It has no system commands, downloads, code generation or file writes that run when a dependent builds the library. The examples and tests it references are not in build.zig.zon's paths, so they are absent from the package. Their steps would fail only if someone invoked them, and they are never compiled into a dependent."
+      },
+      {
+        "severity": "info",
+        "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/src/process.zig",
+        "line": 326,
+        "title": "External-process benchmarking matches stated purpose",
+        "detail": "process.zig spawns a command the caller chooses. It samples that child's memory from /proc/\u003cpid\u003e/smaps_rollup on Linux, or proc_pid_rusage via extern C on macOS. It can feed the child stdin or connect to a local Unix socket at a caller-given path, and it sends SIGKILL to the child on timeout or sampling failure. All of this matches the module's documented purpose of benchmarking an external process. It reads no other processes' data, contacts no network hosts, and has no hidden behaviour."
+      }
+    ],
+    "capabilities": [],
+    "data_flows": [
+      {
+        "what": "The command line and environment map the caller passes in Options",
+        "to": "A child process the caller spawns via std.process.spawn with caller-supplied argv, cwd and environment",
+        "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/src/process.zig"
+      },
+      {
+        "what": "Caller-supplied bytes (Driver.stdin_bytes) or the contents of a caller-named file (Driver.stdin_file)",
+        "to": "The child process's stdin pipe",
+        "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/src/process.zig"
+      },
+      {
+        "what": "The caller-supplied request bytes; the response is only counted, then discarded",
+        "to": "A local Unix domain socket at a caller-supplied path, served by the benchmarked child",
+        "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/src/process.zig"
+      },
+      {
+        "what": "Benchmark results: command line, exit status, timings, memory samples and summaries",
+        "to": "A caller-provided Io.Writer (Result.writeJson / Gate.Outcome.print)",
+        "file": "registry.pantry.dev/zig/packages/zig-bench/0.2.2/tarball@zig_bench-0.2.2-FoCM-1bIAwB0KZkJao6Y2lkFFK82_jQbtZ7uGRSYewHC/src/process.zig"
+      }
+    ]
+  }
+}
