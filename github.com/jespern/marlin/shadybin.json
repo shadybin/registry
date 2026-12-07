@@ -10,13 +10,13 @@
       },
       "fetch": [
         "curl -fsSL --retry 3 -o \"$RUNNER_TEMP/marlin-zig-x86_64-linux-0.17.1.tar.xz\" https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz && echo \"3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a  $RUNNER_TEMP/marlin-zig-x86_64-linux-0.17.1.tar.xz\" | shasum -a 256 -c - && tar -xJf \"$RUNNER_TEMP/marlin-zig-x86_64-linux-0.17.1.tar.xz\" -C \"$RUNNER_TEMP\"",
-        "rm -rf zig-pkg /dev/shm/marlin-zig-pkg && mkdir -p /dev/shm/marlin-zig-pkg && ln -s /dev/shm/marlin-zig-pkg zig-pkg",
-        "PATH=\"$RUNNER_TEMP/zig-x86_64-linux-0.17.1:$PATH\" zig build --fetch=all"
+        "rm -rf /dev/shm/marlin && mkdir -p /dev/shm/marlin && tar --sort=name --exclude=.git --exclude=.zig-cache --exclude=zig-pkg -cf - . | tar -xf - -C /dev/shm/marlin",
+        "cd /dev/shm/marlin && PATH=\"$RUNNER_TEMP/zig-x86_64-linux-0.17.1:$PATH\" zig build --fetch=all"
       ],
       "run": [
-        "PATH=\"$RUNNER_TEMP/zig-x86_64-linux-0.17.1:$PATH\" zig build -Dtarget=x86_64-linux-musl -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
-        "mkdir -p dist && cp zig-out/bin/marlin dist/marlin-x86_64-linux",
-        "mkdir -p dist/package && cp zig-out/bin/marlin LICENSE NOTICE THIRD_PARTY_NOTICES dist/package/ && chmod 755 dist/package/marlin && tar -czf dist/marlin-x86_64-linux.tar.gz -C dist/package marlin LICENSE NOTICE THIRD_PARTY_NOTICES && rm -r dist/package"
+        "cd /dev/shm/marlin && PATH=\"$RUNNER_TEMP/zig-x86_64-linux-0.17.1:$PATH\" zig build -Dtarget=x86_64-linux-musl -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
+        "mkdir -p dist && cp /dev/shm/marlin/zig-out/bin/marlin dist/marlin-x86_64-linux",
+        "mkdir -p dist/package && cp /dev/shm/marlin/zig-out/bin/marlin LICENSE NOTICE THIRD_PARTY_NOTICES dist/package/ && chmod 755 dist/package/marlin && tar -czf dist/marlin-x86_64-linux.tar.gz -C dist/package marlin LICENSE NOTICE THIRD_PARTY_NOTICES && rm -r dist/package"
       ],
       "artifacts": [
         "dist/marlin-x86_64-linux",
@@ -30,13 +30,13 @@
       },
       "fetch": [
         "curl -fsSL --retry 3 -o \"$RUNNER_TEMP/marlin-zig-aarch64-linux-0.17.1.tar.xz\" https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz && echo \"a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795  $RUNNER_TEMP/marlin-zig-aarch64-linux-0.17.1.tar.xz\" | shasum -a 256 -c - && tar -xJf \"$RUNNER_TEMP/marlin-zig-aarch64-linux-0.17.1.tar.xz\" -C \"$RUNNER_TEMP\"",
-        "rm -rf zig-pkg /dev/shm/marlin-zig-pkg && mkdir -p /dev/shm/marlin-zig-pkg && ln -s /dev/shm/marlin-zig-pkg zig-pkg",
-        "PATH=\"$RUNNER_TEMP/zig-aarch64-linux-0.17.1:$PATH\" zig build --fetch=all"
+        "rm -rf /dev/shm/marlin && mkdir -p /dev/shm/marlin && tar --sort=name --exclude=.git --exclude=.zig-cache --exclude=zig-pkg -cf - . | tar -xf - -C /dev/shm/marlin",
+        "cd /dev/shm/marlin && PATH=\"$RUNNER_TEMP/zig-aarch64-linux-0.17.1:$PATH\" zig build --fetch=all"
       ],
       "run": [
-        "PATH=\"$RUNNER_TEMP/zig-aarch64-linux-0.17.1:$PATH\" zig build -Dtarget=aarch64-linux-musl -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
-        "mkdir -p dist && cp zig-out/bin/marlin dist/marlin-aarch64-linux",
-        "mkdir -p dist/package && cp zig-out/bin/marlin LICENSE NOTICE THIRD_PARTY_NOTICES dist/package/ && chmod 755 dist/package/marlin && tar -czf dist/marlin-aarch64-linux.tar.gz -C dist/package marlin LICENSE NOTICE THIRD_PARTY_NOTICES && rm -r dist/package"
+        "cd /dev/shm/marlin && PATH=\"$RUNNER_TEMP/zig-aarch64-linux-0.17.1:$PATH\" zig build -Dtarget=aarch64-linux-musl -Doptimize=safe -Dembedded-sqlite=true -Dversion=\"${TAG#v}\"",
+        "mkdir -p dist && cp /dev/shm/marlin/zig-out/bin/marlin dist/marlin-aarch64-linux",
+        "mkdir -p dist/package && cp /dev/shm/marlin/zig-out/bin/marlin LICENSE NOTICE THIRD_PARTY_NOTICES dist/package/ && chmod 755 dist/package/marlin && tar -czf dist/marlin-aarch64-linux.tar.gz -C dist/package marlin LICENSE NOTICE THIRD_PARTY_NOTICES && rm -r dist/package"
       ],
       "artifacts": [
         "dist/marlin-aarch64-linux",
